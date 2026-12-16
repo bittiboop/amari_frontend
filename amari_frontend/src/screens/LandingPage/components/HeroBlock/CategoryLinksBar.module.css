@@ -1,0 +1,79 @@
+.barWrapper {
+  width: 100%;
+  background-color: var(--color-white);
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 52px var(--container-padding);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 48px;
+  transition: opacity 0.2s ease;
+}
+
+.item:first-child {
+  padding-left: 0;
+}
+
+.item:last-child {
+  padding-right: 0;
+}
+
+.item:hover {
+  opacity: 0.72;
+}
+
+/* Вертикальні розділювачі між колонками як у макеті */
+.item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 64px;
+  background-color: var(--color-divider);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.title {
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.arrow {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--color-black);
+  transition: transform 0.2s ease;
+}
+
+.item:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
